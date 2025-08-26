@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Equipos Electrónicos - AdminLTE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <aside class="main-sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-microchip"></i> Equipos Electrónicos</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active">
+                        <a href="#dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                    </li>
+                    <li>
+                        <a href="#equipos"><i class="fas fa-laptop"></i> Equipos</a>
+                    </li>
+                    <li>
+                        <a href="#reportes"><i class="fas fa-chart-bar"></i> Reportes</a>
+                    </li>
+                    <li>
+                        <a href="#mantenimiento"><i class="fas fa-tools"></i> Mantenimiento</a>
+                    </li>
+                    <li>
+                        <a href="#usuarios"><i class="fas fa-users"></i> Usuarios</a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <button class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2>Dashboard de Equipos Electrónicos</h2>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <span>Admin</span>
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="content">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-equipos">0</h3>
+                            <p>Total Equipos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="equipos-activos">0</h3>
+                            <p>Equipos Activos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="equipos-mantenimiento">0</h3>
+                            <p>En Mantenimiento</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="equipos-inactivos">0</h3>
+                            <p>Equipos Inactivos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <h3>Distribución por Tipo de Equipo</h3>
+                        <canvas id="equipmentTypeChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Estado de Equipos por Mes</h3>
+                        <p class="chart-description">Distribución mensual del estado de equipos adquiridos en 2024</p>
+                        <canvas id="monthlyStatusChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Equipment Table -->
+                <div class="table-section">
+                    <div class="table-header">
+                        <h3>Lista de Equipos Electrónicos</h3>
+                        <div class="table-controls">
+                            <input type="text" id="searchInput" placeholder="Buscar equipo...">
+                            <select id="filterType">
+                                <option value="">Todos los tipos</option>
+                                <option value="Laptop">Laptop</option>
+                                <option value="Desktop">Desktop</option>
+                                <option value="Tablet">Tablet</option>
+                                <option value="Smartphone">Smartphone</option>
+                                <option value="Monitor">Monitor</option>
+                                <option value="Impresora">Impresora</option>
+                            </select>
+                            <select id="filterStatus">
+                                <option value="">Todos los estados</option>
+                                <option value="Activo">Activo</option>
+                                <option value="Mantenimiento">Mantenimiento</option>
+                                <option value="Inactivo">Inactivo</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table id="equipmentTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Tipo</th>
+                                    <th>Marca</th>
+                                    <th>Modelo</th>
+                                    <th>Estado</th>
+                                    <th>Fecha Adquisición</th>
+                                    <th>Último Mantenimiento</th>
+                                    <th>Usuario Asignado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="equipmentTableBody">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Export Section -->
+                <div class="export-section">
+                    <h3>Exportar Reporte</h3>
+                    <div class="export-controls">
+                        <button id="exportCSV" class="btn btn-primary">
+                            <i class="fas fa-download"></i> Exportar CSV
+                        </button>
+                        <button id="exportPDF" class="btn btn-success">
+                            <i class="fas fa-file-pdf"></i> Exportar PDF
+                        </button>
+                        <button id="generateReport" class="btn btn-info">
+                            <i class="fas fa-chart-line"></i> Generar Reporte Anual
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
